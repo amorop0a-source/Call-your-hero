@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: call-of-characters
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REALTIME_MODEL
+        value: gpt-realtime-2.1
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false

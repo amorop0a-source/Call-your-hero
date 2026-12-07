@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101018"><meta name="description" content="Call of Characters — conversations vocales avec des personnages fictifs interprétés par IA.">
+<title>Call of Characters</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="brand-mark">✦</div><div class="brand-wrap"><div class="brand">CALL OF CHARACTERS</div><div class="subbrand">Tes univers. Tes conversations.</div></div>
+    <button id="addBtn" class="icon-btn" aria-label="Créer un personnage" title="Créer un personnage">＋</button>
+  </header>
+  <main>
+    <section id="homeView">
+      <div class="hero">
+        <p class="eyebrow">TON PROCHAIN APPEL COMMENCE ICI</p>
+        <h1>Qui veux-tu<br><span>rencontrer ?</span></h1>
+        <p class="muted">Choisis un personnage et lance une conversation vocale avec son interprétation par IA.</p>
+        <div class="hero-pills"><span>✦ Voix en direct</span><span>◈ Personnages personnalisés</span></div>
+      </div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher un personnage…" aria-label="Rechercher un personnage"></div>
+      <div class="section-head"><h2>Personnages</h2><span id="count" class="muted small"></span></div>
+      <nav class="filters" aria-label="Filtres">
+        <button class="filter active" data-filter="all">Tous</button><button class="filter" data-filter="favorites">Favoris</button><button class="filter" data-filter="original">Mes créations</button>
+      </nav>
+      <div id="characters" class="character-grid"></div>
+      <section id="recentSection" class="recent-section hidden"><div class="section-head"><h2>Appels récents</h2><button id="clearHistory" class="text-btn">Effacer</button></div><div id="recentList" class="recent-list"></div></section>
+      <p class="disclaimer">Personnages fictifs interprétés par IA. Les voix sont synthétiques et ne reproduisent pas celles des acteurs. Les appels peuvent entraîner des frais d'utilisation de l'API.</p>
+    </section>
+    <section id="callView" class="call-view hidden">
+      <button id="backBtn" class="back">← Retour au catalogue</button>
+      <div class="call-card">
+        <div class="call-orbit"><div id="callAvatar" class="call-avatar">✨</div></div>
+        <p class="eyebrow">APPEL IA</p><h1 id="callName">Personnage</h1><p id="callStatus" class="call-status">Prêt à appeler</p>
+        <div id="callDuration" class="call-duration">00:00</div>
+        <div id="transcript" class="transcript" aria-live="polite">Appuie sur Appeler pour commencer.</div>
+        <div class="call-actions"><button id="callBtn" class="call-main">☎ <span>Appeler</span></button><button id="muteBtn" class="mute hidden" aria-label="Couper le microphone">♩ <span>Muet</span></button><button id="hangBtn" class="hang hidden">■ <span>Raccrocher</span></button></div>
+        <p class="call-hint">Autorise l'accès au microphone pour parler. Tu peux raccrocher à tout moment.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>CALL OF CHARACTERS</span><span>Une expérience créative avec IA</span></footer>
+</div>
+<dialog id="editor"><form id="editorForm">
+  <div class="dialog-head"><div><p class="eyebrow">ATELIER DE CRÉATION</p><h2 id="editorTitle">Créer un personnage</h2></div><button type="button" id="closeEditor" class="icon-btn">×</button></div>
+  <label>Nom<input id="fName" maxlength="60" required placeholder="Ex. Capitaine Nova"></label>
+  <label>Univers / description<textarea id="fDescription" maxlength="400" placeholder="Décris son univers et son histoire…"></textarea></label>
+  <label>Personnalité<textarea id="fPersonality" maxlength="500" placeholder="Ex. courageux, drôle, réfléchi…"></textarea></label>
+  <label>Scénario de départ<textarea id="fScenario" maxlength="600" placeholder="Où commence la scène ? Que vient-il de se passer ? Quelle est ta relation avec le personnage ?"></textarea></label>
+  <label>Voix du personnage<select id="fVoice"><option value="marin">Marin — voix naturelle</option><option value="cedar">Cedar — voix naturelle</option></select><small class="field-hint">Deux voix synthétiques de haute qualité. Le choix est fixé au début de chaque appel.</small></label>
+  <label>Emoji / avatar<input id="fEmoji" maxlength="4" placeholder="✨" value="✨"></label>
+  <div class="editor-actions"><button type="button" id="deleteCharacter" class="delete-btn hidden">Supprimer</button><button class="primary" id="saveBtn" type="submit">Enregistrer</button></div>
+</form></dialog>
+<dialog id="consentDialog" class="consent-dialog"><div class="dialog-head"><div><p class="eyebrow">AVANT DE COMMENCER</p><h2>Un appel avec une IA</h2></div><button id="closeConsent" class="icon-btn" aria-label="Fermer">×</button></div><p>Tu vas parler à un personnage fictif interprété par une intelligence artificielle. Ce n'est pas une vraie personne et sa voix est synthétique.</p><p>Le microphone sera utilisé pendant l'appel. N'indique pas d'informations personnelles. Les appels peuvent générer des frais API.</p><label for="accessCodeInput">Code d’accès privé <input id="accessCodeInput" type="password" autocomplete="off" maxlength="128" required placeholder="Code fourni par le responsable de l’application"></label><div class="consent-actions"><button id="cancelConsent" class="secondary">Annuler</button><button id="confirmCall" class="primary">Continuer</button></div></dialog>
+<script src="/app.js"></script>
+</body></html>
