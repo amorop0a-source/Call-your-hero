@@ -2,6 +2,11 @@ name: Build Call of Characters APK
 
 on:
   workflow_dispatch:
+    inputs:
+      web_app_url:
+        description: "Adresse HTTPS du serveur Render (à renseigner après son déploiement)"
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -31,7 +36,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        run: gradle -p android assembleDebug
+        env:
+          WEB_APP_URL: ${{ inputs.web_app_url }}
+        run: |
+          if [ -n "$WEB_APP_URL" ]; then
+            case "$WEB_APP_URL" in https://*) ;; *) echo "L'adresse doit commencer par https://"; exit 1 ;; esac
+            gradle -p android assembleDebug -PwebAppUrl="$WEB_APP_URL"
+          else
+            gradle -p android assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
